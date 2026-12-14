@@ -1,5 +1,7 @@
 # hardest
 
+> **Archived 2026-12-14.** Taken down from michael-han.com/hardest and no longer maintained.
+
 Crowdsourced difficulty ratings for individual homework problems, shown as heatmaps.
 Students rate each problem from 1 to 10. Each course semester gets a grid with assignments as rows and problems as columns, so the hardest problems stand out.
 
