@@ -117,7 +117,7 @@ npm run deploy
 
 `deploy.sh` does four things:
 1. Builds the app with `base: '/hardest/'`.
-2. Syncs `dist/` into `/hardest` of the `michaellhan/michaellhan.github.io` checkout (`~/.cache/michaellhan.github.io`, or `$SITE_REPO`).
+2. Syncs `dist/` into `/hardest` of a temporary sparse checkout of `michaellhan/michaellhan.github.io` or an existing checkout at `$SITE_REPO`.
 3. Inserts or refreshes a small snippet in the site's `404.html` so deep links like `/hardest/harvard/math-55a/fall-2026/pset-4/p2` work on GitHub Pages.
 4. Commits and pushes the site repo.
 

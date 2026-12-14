@@ -4,15 +4,22 @@
 # without Supabase credentials the site is built in demo mode (synthetic data, browser-only changes).
 set -euo pipefail
 SRC="$(cd "$(dirname "$0")" && pwd)"
-SITE="${SITE_REPO:-$HOME/.cache/michaellhan.github.io}"
 
 cd "$SRC"
 npm run build
 
-if [ ! -d "$SITE/.git" ]; then
-  gh repo clone michaellhan/michaellhan.github.io "$SITE"
+if [ -n "${SITE_REPO:-}" ]; then
+  SITE="$SITE_REPO"
+  git -C "$SITE" pull -q --ff-only
+else
+  WORK="$(mktemp -d)"
+  trap 'rm -rf "$WORK"' EXIT
+  SITE="$WORK/site"
+  # Set sparse paths before checking out to avoid fetching unrelated root files.
+  git clone -q --depth 1 --filter=blob:none --sparse --no-checkout https://github.com/michaellhan/michaellhan.github.io.git "$SITE"
+  git -C "$SITE" sparse-checkout set --no-cone /hardest/ /404.html
+  git -C "$SITE" checkout -q
 fi
-git -C "$SITE" pull -q --ff-only
 
 mkdir -p "$SITE/hardest"
 rsync -a --delete "$SRC/dist/" "$SITE/hardest/"
